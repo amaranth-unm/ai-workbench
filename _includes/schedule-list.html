@@ -1,0 +1,36 @@
+{% comment %}
+  Schedule List — the semester's remaining meeting dates, topic if decided
+
+  Usage:
+    {% include schedule-list.html %}
+
+  Reads _data/schedule.yml. A date whose workshop file is still pending
+  appears as "Topic TBA". The workshop calendar also lists announced events.
+  Use tba_only=true to display only dates without an event page.
+{% endcomment %}
+
+{% assign today = site.time | date: "%Y-%m-%d" %}
+{% assign events = site.pages | where: "layout", "workshop" | where_exp: "event", "event.published != false" %}
+
+{::nomarkdown}
+<ul class="schedule-list">
+  {% for entry in site.data.schedule %}
+    {% assign entry_date = entry.date | date: "%Y-%m-%d" %}
+    {% if entry_date >= today %}
+      {% assign event_url = '/workshops/' | append: entry.workshop | append: '/' %}
+      {% assign matched = events | where: 'url', event_url | first %}
+      {% unless include.tba_only and matched %}
+      <li class="schedule-item">
+        <span class="schedule-date">{{ entry.date | date: "%b %-d" }}</span>
+        {% if matched %}
+          {% capture link_resolved %}{% include helpers/link-path.html link=matched.url %}{% endcapture %}
+          <a href="{{ link_resolved | strip }}">{{ matched.title }}</a>
+        {% else %}
+          <span class="schedule-tba">Topic TBA</span>
+        {% endif %}
+      </li>
+      {% endunless %}
+    {% endif %}
+  {% endfor %}
+</ul>
+{:/nomarkdown}

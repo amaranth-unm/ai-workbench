@@ -5,15 +5,11 @@ author: "Your Name, Department"                              # recommended — s
 summary: "One sentence: what you built or extracted, and what it's for."  # required — drives the listing card and the "Experiment" box below
 thumbnail: "images/your-image.jpg"                          # optional — put the image file in research/images/; omit for a text-only card
 date: 2026-06-22                                            # optional — shown on the listing card
-status: rough                                               # optional — rough | lightly tested | tested | refined
-type: data work                                              # optional — short label, e.g. "data work" or "processing sources"
-effort: "less than 1 hour"                                   # optional — shown as "Format" in the summary box
 tools:                                                       # optional — AI tools used
   - name a tool
-level: any                                                   # optional — who this is for, e.g. "any", "researcher"
-tags:                                                        # recommended — powers the /tags/ browsing page
+tags:                                                        # recommended — use task or subject terms readers can browse
   - your-tag
-results:                                                      # recommended — shown as "Results" in the summary box and "Results" on the listing card
+results:                                                      # recommended — shown as "Results" in the summary box and "What happened" on the listing card
   - one concrete thing this workflow produced
   - another concrete thing
 what-i-learned:                                               # recommended — shown as "What I learned" in the summary box
@@ -30,7 +26,7 @@ card_order: 99                                                # optional — sor
 
 {% include typography/sketch-info.html %}
 
-Start with the particular problem that prompted this sketch. Use the details you have: a reading, an output, an assignment that needed changing, or a task that took too long. If this is a proposal, say so. Don't turn an intended outcome into a claim about what happened.
+Start with the research problem and a run you carried out. Use details from your source material, the output, and the checks you made. Partial results and failed attempts are welcome when you can explain what happened.
 
 Use only the sections you need below. Rename or combine them to fit the account. A pull quote is optional; the sketch doesn't need a slogan or a concluding lesson. Keep prompts and practical details someone would need to try it. Don't invent an experience or student reaction to make the prose more personal.
 

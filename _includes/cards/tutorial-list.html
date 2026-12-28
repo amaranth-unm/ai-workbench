@@ -1,0 +1,50 @@
+{% comment %}
+  Tutorial directory rows. Pass guides in the order they should appear.
+  Usage: {% include cards/tutorial-list.html guides=ready %}
+  The whole row opens the tutorial. When parts of a tutorial have their own
+  pages (each names the tutorial in `parent_tutorial`), the row also links to
+  them, in `tutorial_order`. A part is left out until its `available` date.
+  Optional guide.card fields: image (overrides thumbnail), icon (when no image),
+  takeaway (overrides summary), steps (short list), and setup (materials or tools).
+  Use effort for a documented time estimate.
+{% endcomment %}
+{% assign list_today = site.time | date: '%Y-%m-%d' %}
+{::nomarkdown}
+<div class="tutorial-list">
+  {% for guide in include.guides %}
+  {% assign title_id = guide.url | slugify | prepend: 'tutorial-card-' %}
+  {% assign thumbnail = guide.card.image | default: guide.thumbnail %}
+  {% assign parts = site.pages | where: 'parent_tutorial', guide.url | where_exp: 'part', 'part.published != false' | where_exp: 'part', 'part.archived != true' | sort: 'tutorial_order' %}
+  {% assign ready_parts = "" | split: "" %}
+  {% for part in parts %}
+    {% assign part_day = part.available | date: '%Y-%m-%d' %}
+    {% unless part.available and part_day > list_today %}{% assign ready_parts = ready_parts | push: part %}{% endunless %}
+  {% endfor %}
+  <article class="session-box tutorial-card{% if thumbnail or guide.card.icon %} tutorial-card--with-image{% endif %}" aria-labelledby="{{ title_id }}">
+    {% if thumbnail %}
+    {% capture thumbnail_url %}{% include images/image-path.html image-path=thumbnail page-dir=guide.dir %}{% endcapture %}
+    <img class="tutorial-card-image" src="{{ thumbnail_url | strip }}" alt="" loading="lazy" decoding="async">
+    {% elsif guide.card.icon %}
+    <span class="tutorial-card-image tutorial-card-icon" aria-hidden="true"><i class="fa-solid fa-{{ guide.card.icon | escape }}"></i></span>
+    {% endif %}
+    <h3 class="session-box-title" id="{{ title_id }}"><a class="tutorial-card-link" href="{{ guide.url | relative_url }}">{{ guide.title | escape }}</a> <span class="tutorial-card-arrow" aria-hidden="true">↗</span></h3>
+    <div class="tutorial-card-details">
+      <p class="session-box-summary">{{ guide.card.takeaway | default: guide.summary | escape }}</p>
+      {% if guide.card.steps %}
+      <ul class="tutorial-card-steps">
+        {% for step in guide.card.steps %}<li>{{ step | escape }}</li>{% endfor %}
+      </ul>
+      {% endif %}
+      {% if guide.card.setup or guide.effort %}
+      <p class="tutorial-card-setup">{{ guide.card.setup | escape }}{% if guide.card.setup and guide.effort %} · {% endif %}{{ guide.effort | escape }}</p>
+      {% endif %}
+      {% if ready_parts.size > 0 %}
+      <p class="tutorial-card-parts">Or go straight to:
+        {% for part in ready_parts %}<a href="{{ part.url | relative_url }}">{{ part.title | escape }}</a>{% unless forloop.last %}<span aria-hidden="true"> · </span>{% endunless %}{% endfor %}
+      </p>
+      {% endif %}
+    </div>
+  </article>
+  {% endfor %}
+</div>
+{:/nomarkdown}

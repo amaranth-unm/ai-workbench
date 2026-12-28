@@ -4,14 +4,11 @@ title: Asking AI to Criticize a Draft
 summary: "Four prompts asked for objections to the same draft, each emphasizing a different part of its intended audience."
 thumbnail: "images/tacuinum-wine-appraisal.jpg"
 date: 2026-08-22
-status: tested
-type: writing feedback
-effort: "one prompt per role; an afternoon to work through the responses"
 tools:
   - chatbot that can accept a draft
-level: researcher
 author: "Fred Gibbs, History"
 tags:
+  - writing feedback
   - writing
   - peer review
   - prompting
@@ -54,7 +51,7 @@ I used the same structure for the other roles. The editor prompt emphasized fit 
 
 ## Working through the objections
 
-Each response raised something I hadn't considered, along with suggestions that didn't matter much for this article. The irrelevant suggestions were useful to compare too. The response to the modern historian prompt questioned assumptions left alone in the medieval historian response. The editor prompt produced a different set of concerns.
+I spent an afternoon working through the responses. Each one raised something I hadn't considered, along with suggestions that didn't matter much for this article. The irrelevant suggestions were useful to compare too. The response to the modern historian prompt questioned assumptions left alone in the medieval historian response. The editor prompt produced a different set of concerns.
 
 Reading the responses together helped me decide which objections reflected gaps in the draft and which followed mainly from the role I had assigned. I revised the article substantially. I think it's better defended at points where a reader outside my subfield might stop and object.
 
@@ -65,3 +62,5 @@ Before uploading an unpublished draft, check what the service may do with the do
 ## What I'd try next
 
 I haven't experimented enough to know how many role descriptions are useful, whether longer descriptions would improve the responses, or whether including the earlier comments in a new prompt would produce better objections or more repetition. Those are the next comparisons I'd like to make.
+
+To practice comparing two readers on a short text, try the [tutorial on getting feedback on a draft]({{ '/tutorials/editorial-assistant/#step-3' | relative_url }}).

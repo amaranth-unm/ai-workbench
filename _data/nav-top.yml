@@ -1,10 +1,10 @@
-- title: "About"
-  url: "/about"
-- title: "Jigs"
-  url: "/research"
-- title: "Tags"
-  url: "/tags"
-- title: "Contribute"
-  url: "/contribute"
-- title: "AI Sketchbook ↗"
-  url: "https://amaranth.unm.edu/ai-sketchbook/"
+- title: Workshops
+  url: /workshops/
+- title: Tutorials
+  url: /tutorials/
+- title: Research Examples
+  url: /research/
+- title: Methods
+  url: /methods/
+- title: About
+  url: /about.html

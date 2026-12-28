@@ -1,0 +1,34 @@
+{% comment %}
+  Homepage preview pairing the published contents with record fields from the saved BibTeX.
+  Usage: {% include layout/zotero-example.html %} (no parameters)
+  Same pair markup as layout/census-example.html: a "Before" and an "After" figure with an
+  arrow between them, under an h2.
+{% endcomment %}
+<section id="chapter-records" class="home-example" aria-labelledby="chapter-records-question">
+  <div class="home-example-description">
+    <h2 id="chapter-records-question">Turn a contents page into chapter citations</h2>
+    <p>If you’re citing one chapter, you might as well type the reference. What if you want most of the book? Jonathan Seyfried used Claude to import a whole collection into Zotero, with page ranges and a separate record for each chapter.</p>
+  </div>
+  <div class="home-example-preview home-artifact-pair">
+    <figure>
+      <span class="home-artifact-step">Before</span>
+      <a class="home-artifact-image home-artifact-image--toc" href="https://academic.oup.com/edited-volume/34632">
+        <span class="home-artifact-toc-detail">
+          <img src="{{ '/research/images/zotero-toc.png' | relative_url }}" width="1080" height="1080" loading="lazy" alt="Oxford’s first contents entry, Internationalizing Public History, lists Serge Noiret and Thomas Cauvin.">
+        </span>
+      </a>
+      <figcaption>Publisher’s contents entry</figcaption>
+    </figure>
+    <span class="home-artifact-arrow" aria-hidden="true"></span>
+    <figure>
+      <span class="home-artifact-step home-artifact-step--after">After</span>
+      <a class="home-artifact-image" href="{{ '/research/toc-to-zotero.html#chapter-record' | relative_url }}">
+        <img src="{{ '/assets/images/workflows/zotero-chapter-record.png' | relative_url }}" width="720" height="468" loading="lazy" alt="The Zotero book section is Internationalizing Public History, pages 25–43. Authors Serge Noiret and Thomas Cauvin. Editors Paula Hamilton and James B. Gardner.">
+      </a>
+      <figcaption>Zotero fields from saved BibTeX</figcaption>
+    </figure>
+  </div>
+  <div class="home-example-followup">
+    <p><a href="{{ '/research/toc-to-zotero.html' | relative_url }}">Read the Zotero example</a>, or <a href="{{ '/tutorials/toc-to-zotero/' | relative_url }}">practice with two sample chapters</a>.</p>
+  </div>
+</section>

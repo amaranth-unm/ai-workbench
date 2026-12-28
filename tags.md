@@ -1,12 +1,12 @@
 ---
 layout: sketchbook
 title: Workbench Tags
-description: "Browse AI Workbench experiments by tag."
+description: "Browse AI Workbench research examples by tag."
 date: 2026-04-09
 permalink: /tags/
 ---
 
-{% assign tag_pages = site.pages
+{% assign tag_pages = site.pages | where: "dir", "/research/"
   | where_exp: "item", "item.tags.size > 0"
   | where_exp: "item", "item.name != 'index.md'"
   | where_exp: "item", "item.listed != false"
@@ -22,7 +22,7 @@ permalink: /tags/
 
 # Workbench Tags
 
-Browse research experiments by subject.
+Browse research examples by subject.
 {: .lede}
 
 {% include typography/section-accent.html %}
@@ -36,13 +36,13 @@ Browse research experiments by subject.
   {% endfor %}
 </div>
 
-<p class="sketchbook-tag-summary" id="sketchbook-tag-summary">Showing all research experiments with tags.</p>
+<p class="sketchbook-tag-summary" id="sketchbook-tag-summary">Showing all research examples with tags.</p>
 
 <div class="sketchbook-intro-cards" id="sketchbook-tag-cards">
 {% include nav/card-list.html pages=tag_pages tag-data=true %}
 </div>
 
-<p class="sketchbook-tag-empty" id="sketchbook-tag-empty" hidden>No research experiments match this tag yet.</p>
+<p class="sketchbook-tag-empty" id="sketchbook-tag-empty" hidden>No research examples match this tag yet.</p>
 {:/nomarkdown}
 
 <script>
@@ -76,8 +76,8 @@ Browse research experiments by subject.
       if (clear) clear.classList.remove('active');
       if (summary) {
         summary.textContent = shown === 1
-          ? 'Showing 1 research experiment for this tag.'
-          : `Showing ${shown} research experiments for this tag.`;
+          ? 'Showing 1 research example for this tag.'
+          : `Showing ${shown} research examples for this tag.`;
       }
     } else {
       if (clear) clear.classList.add('active');
@@ -85,7 +85,7 @@ Browse research experiments by subject.
 
     if (selectedTag && shown === 0) {
       if (empty) empty.hidden = false;
-      if (summary) summary.textContent = 'No research experiments match this tag.';
+      if (summary) summary.textContent = 'No research examples match this tag.';
     }
   })();
 </script>

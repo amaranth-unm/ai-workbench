@@ -1,6 +1,6 @@
 # Workbench editorial guide
 
-Write for a colleague deciding whether to try an activity and a skeptical reader deciding whether to trust its account. Offer a concrete task to try and a concrete observation from trying it, where one is available. Identify proposals as proposals.
+Write for a colleague deciding whether to try an activity and a skeptical reader deciding whether to trust its account. Describe a research task you tried and include a concrete observation from the run. Label suggested adaptations clearly.
 
 ## Evidence and confidence
 
@@ -22,7 +22,7 @@ Use existing front matter and typography includes. Do not add metadata fields th
 
 Name required tool capabilities. State that a free account suffices only when checked. Where appropriate, offer instructor-supplied output as an adaptation.
 
-Include one short worked example showing the intellectual decision, rather than only a prompt. Prefer an actual example when the record and permission to share support it. Otherwise label it **Constructed example** and identify invented passages or records. It must not appear to be student work or recorded AI output. Never invent quotations from a reading or archival collection. Label new instructions **Suggested adaptation** if they change the activity as run.
+Include one short worked example showing the intellectual decision, rather than only a prompt. Prefer an actual example when the record and permission to share support it. Label any invented illustration **Constructed example** and identify the invented passages or records. Document the actual run and its checks in the account. It must not appear to be student work or recorded AI output. Never invent quotations from a reading or archival collection. Label new instructions **Suggested adaptation** if they change the activity as run.
 
 Do not require an error, discovery, or benefit. Accurate output, unresolved evidence, or an unhelpful exchange can support a good submission. Explain what evidence is needed to accept a claim as well as reject it.
 
@@ -34,16 +34,13 @@ State the central idea once, then develop it through instructions, evidence, or 
 
 Use first person for actual decisions and experience. Keep useful disciplinary language but explain what terms such as “silence” or “method” require students to notice. Length follows the activity: cut repeated rationale before instructions and examples. Sections are optional; do not force every sketch into the same structure.
 
-## Status labels
+## Publication standard
 
-Status describes experience and revision, not proven learning or guaranteed readiness for another course:
+Publish Research Examples grounded in a documented run. Record what you tried, what the tool produced, how you checked it, and where the result remains uncertain. Failed attempts and partial results qualify when those details are available.
 
-- **rough:** an initial proposal or account with significant questions or practical details unresolved; it may have been tried.
-- **lightly tested:** tried in a limited setting, with little documented follow-up.
-- **tested:** enough experience is recorded to describe practical findings and limitations.
-- **refined:** revised in response to use, with changes and remaining limitations documented.
+Show the input, request or method, result, and check on the example page itself. Reuse excerpts or visuals from a tutorial when they help readers follow the case. Put links to full sources and follow-along tutorials alongside the evidence or after the account.
 
-Only change a label when the record supports it. A prose edit or constructed example does not make an activity tested. If evidence for a current label is missing, identify the gap rather than inventing a testing history. Context and last-run fields establish provenance, not effectiveness.
+Use tags for the research task and related subjects. Prefer specific terms readers can browse, such as *transcription* or *citations*. When timing helps explain a result, give it in the write-up and say what it covers.
 
 ## Editorial review
 

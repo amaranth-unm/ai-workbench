@@ -3,7 +3,7 @@
 <!-- Footnotes -->
 <script src="https://unpkg.com/littlefoot/dist/littlefoot.js" type="application/javascript"></script>
 <script type="application/javascript">
-  littlefoot.littlefoot({
+  if (window.littlefoot) littlefoot.littlefoot({
     buttonTemplate: '<button aria-label="Footnote <%= number %>" class="littlefoot__button"><%= number %></button>'
   });
 </script>

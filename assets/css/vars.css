@@ -1,83 +1,70 @@
-/* ─── Fonts ───────────────────────────────────────────────────────────────── */
-@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@400;600&family=Fira+Mono:wght@400;500&family=IM+Fell+English:ital@0;1&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap');
-
-
-/* ─── Custom Properties ───────────────────────────────────────────────────── */
+/* The same type, color and spacing scale is used by the library, lessons and decks. */
 :root {
-
-  /* ── UNM Brand colors ──────────────────────────────────────────────────── */
-  --sunset:    #ed8b00;   /* amber-orange — hover, highlight */
-  --terra:     #c05131;   /* rust-red     — teaching, primary accent */
-  --terra-dark: #9a3a1f;  /* deeper rust  — small accent text on light tints (e.g. sketch-info labels) */
-  --mesa:      #d6a461;   /* warm tan     — secondary, muted accent */
-  --turquoise: #007a86;   /* cool teal    — research accent */
-  --indigo:    #4b5f9e;   /* muted blue   — policy accent */
-  --cherry:    #ba0c2f;   /* deep red     — footer heart icon via --unm-cherry */
-  --unm-cherry: var(--cherry);
-
-  /* ── Neutrals ──────────────────────────────────────────────────────────── */
-  --black:      #111111;
-  --near-black: #1c1c1c;
-  --dark-gray:  #3a3a3a;
-  --mid-gray:   #666666;
-  --muted-gray: #737373;   /* ≥4.5:1 on white, so small labels stay readable */
-  --rule-gray:  #d4d4d4;
-  --light-gray: #efefef;
-  --off-white:  #f8f8f8;
-  --white:      #ffffff;
-
-  /* ── Section color tints ───────────────────────────────────────────────── */
-  /* Used for teach/research info boxes and card backgrounds */
-  --teach-soft:    rgba(192, 81, 49, 0.07);
-  --teach-mid:     rgba(192, 81, 49, 0.20);
-  --research-soft: rgba(0, 122, 134, 0.07);
-  --research-mid:  rgba(0, 122, 134, 0.20);
-  --policy-soft:   rgba(75, 95, 158, 0.07);
-  --policy-mid:    rgba(75, 95, 158, 0.20);
-
-  /* ── Shadows ───────────────────────────────────────────────────────────── */
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.08);
-  --shadow-md: 0 2px 8px rgba(0, 0, 0, 0.10);
-  --shadow-lg: 0 4px 16px rgba(0, 0, 0, 0.12);
-
-  /* ── Caveat display sizes ──────────────────────────────────────────────── */
-  /* Caveat is the handwritten font used for card titles and eyebrow labels */
-  --caveat-display: clamp(1.7rem, 2.4vw, 2.15rem);
-  --caveat-label:   clamp(1.25rem, 1.8vw, 1.55rem);
-
-  /* ── Fonts ─────────────────────────────────────────────────────────────── */
-  --font-mono:    'Fira Mono', 'Consolas', 'Menlo', monospace;
-  --font-heading: 'Plus Jakarta Sans', sans-serif;
-  --font-serif:   'IM Fell English', Georgia, serif;
-
-  /* ── Type scale ────────────────────────────────────────────────────────── */
-  /* Every fixed font-size in the stylesheets uses one of these. Headings and
-     display type use their own clamp() values. */
-  --text-label: 0.72rem;   /* uppercase mono labels, tags, meta (the floor) */
-  --text-xs:    0.8rem;    /* captions, card meta values, footer, nav brand */
-  --text-sm:    0.9rem;    /* summaries, secondary text, license box */
-  --text-md:    1rem;      /* callouts, prompts, summary box values */
-  --text-base:  1.125rem;  /* body prose (18px) */
-  --text-lg:    1.25rem;   /* lede paragraphs */
-  --text-xl:    1.4rem;    /* page-header subtitle */
-  --text-2xl:   1.75rem;   /* large icon glyphs */
-
-  /* ── Spacing scale ─────────────────────────────────────────────────────── */
-  --spacing-xs: 0.5rem;
+  --paper: #faf9f4;
+  --panel: #eeede6;
+  --ink: #191c1b;
+  --muted: #585d58;
+  --rule: #cccac1;
+  --red: #bd1c30;
+  --red-dark: #911527;
+  --focus: #126b71;
+  --wash: #f5e6e5;
+  --frame: min(74.5rem, 90%);
+  --measure: 46rem;
+  --font-heading: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  --font-body: var(--font-heading);
+  --font-serif: Georgia, "Times New Roman", serif;
+  --font-lede: var(--font-serif);
+  --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  --text-label: .75rem;
+  --text-xs: .8125rem;
+  --text-sm: .9375rem;
+  --text-md: 1rem;
+  --text-base: 1.125rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.4rem;
+  --text-2xl: 1.75rem;
+  --spacing-xs: .5rem;
   --spacing-sm: 1rem;
   --spacing-md: 1.5rem;
   --spacing-lg: 2rem;
   --spacing-xl: 3rem;
-
-  /* ── Aliases used by template includes ─────────────────────────────────── */
-  --text-muted:       var(--muted-gray);
-  --text-body:        var(--dark-gray);
-  --accent-primary:   var(--terra);
-  --bg-page:          var(--white);
-  --bg-card:          var(--off-white);
-  --border-light:     var(--rule-gray);
-  --golden-clay:      var(--mesa);
-  --radius-md:        4px;
-  --transition-fast:  0.15s ease;
-
+  --radius-sm: 3px;
+  --radius-md: 3px;
+  --radius-lg: 4px;
+  --transition-fast: .15s ease;
+  --shadow-sm: none;
+  --shadow-md: none;
+  --shadow-lg: none;
+  /* Shared aliases used by existing research and teaching components. */
+  --terra: var(--red);
+  --terra-dark: var(--red-dark);
+  --sunset: var(--red-dark);
+  --mesa: var(--muted);
+  --turquoise: var(--red);
+  --indigo: var(--red);
+  --unm-cherry: var(--red);
+  --cherry: var(--red);
+  --black: var(--ink);
+  --near-black: var(--ink);
+  --dark-gray: #373e39;
+  --mid-gray: var(--muted);
+  --muted-gray: var(--muted);
+  --rule-gray: var(--rule);
+  --light-gray: var(--panel);
+  --off-white: var(--paper);
+  --white: #fff;
+  --teach-soft: var(--panel);
+  --teach-mid: var(--rule);
+  --research-soft: var(--panel);
+  --research-mid: var(--rule);
+  --policy-soft: var(--panel);
+  --policy-mid: var(--rule);
+  --text-muted: var(--muted);
+  --text-body: var(--ink);
+  --accent-primary: var(--red);
+  --bg-page: var(--paper);
+  --bg-card: var(--panel);
+  --border-light: var(--rule);
+  --golden-clay: var(--muted);
 }

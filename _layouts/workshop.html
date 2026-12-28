@@ -1,0 +1,55 @@
+---
+layout: base
+---
+{% assign today = site.time | date: "%Y-%m-%d" %}
+{% assign day = page.date | date: "%Y-%m-%d" %}
+{% if day >= today %}
+  {% include workshop-event.html %}
+{% endif %}
+<p class="session-byline"><a href="{{ '/workshops/' | relative_url }}">← Workshops</a>{% if day < today %} · Past workshop{% endif %}</p>
+
+<dl class="workshop-details" id="event-details">
+  <div><dt>When</dt><dd><time datetime="{{ day }}">{{ page.date | date: "%B %-d, %Y" }}</time>{% if page.time %} · {{ page.time }}{% endif %}</dd></div>
+  {% if page.location %}<div><dt>Where</dt><dd>{{ page.location | escape }}{% if page.event.address %} · {{ page.event.address | escape }}{% endif %}</dd></div>{% endif %}
+  {% if page.presenter %}<div><dt>Led by</dt><dd>{{ page.presenter | join: " and " }}</dd></div>{% endif %}
+  {% if page.note or day >= today and page.preparation %}<div><dt>Preparation</dt><dd>{{ page.note | default: page.preparation | escape }}</dd></div>{% endif %}
+  {% if page.flyer %}<div><dt>Flyer</dt><dd><a href="{{ page.flyer | relative_url }}">View workshop flyer</a></dd></div>{% endif %}
+</dl>
+
+<h2>Workshop outline</h2>
+{{ content }}
+
+<h2 id="try-it-yourself">Materials</h2>
+{% if page.preparation and day < today %}<p>{{ page.preparation | escape }}</p>{% endif %}
+{% if page.materials or page.slides %}
+<ul>
+  {% for url in page.materials %}
+    {% assign guide = site.pages | where: 'url', url | first %}
+    {% if guide and guide.published != false %}
+      {% assign first_day = guide.available | date: "%Y-%m-%d" %}
+      {% if guide.available and first_day > today %}
+        <li>{{ guide.title | escape }} · Available {{ guide.available | date: "%B %-d" }}</li>
+      {% else %}
+        <li>{% if forloop.first %}<strong>Tutorial</strong> · {% endif %}<a href="{{ guide.url | relative_url }}">{{ guide.title | escape }}</a></li>
+      {% endif %}
+    {% endif %}
+  {% endfor %}
+</ul>
+{% endif %}
+{% if page.example_url %}
+{% assign example_href = page.example_url %}
+{% unless example_href contains '://' %}{% assign example_href = example_href | relative_url %}{% endunless %}
+<p>From {{ page.example_project }} · <a href="{{ example_href }}">{{ page.example_title }}</a></p>
+{% endif %}
+<h2>Related workshops</h2>
+<ul>
+{% for slug in page.related %}
+  {% assign path = '/workshops/' | append: slug | append: '/' %}
+  {% assign other = site.pages | where: 'url', path | first %}
+  {% if other and other.published != false %}<li><a href="{{ other.url | relative_url }}">{{ other.title }}</a></li>{% endif %}
+{% endfor %}
+</ul>
+{% if page.slides %}
+  <p class="session-byline"><a href="{{ page.slides | relative_url }}">Archived presentation slides</a></p>
+{% endif %}
+<p>Interested in a version of this workshop for your class or department? <a href="mailto:amaranth@unm.edu?subject={{ page.title | url_encode }}">Get in touch with Amaranth</a>.</p>

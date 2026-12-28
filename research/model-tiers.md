@@ -4,13 +4,13 @@ title: Comparing Two Models on a Question About Huizinga
 summary: "The same question about a passage in Huizinga produced different answers from Gemini Flash Lite and Claude Opus 5."
 thumbnail: "images/istanbul-bridge.jpg"
 date: 2026-09-01
-status: tested
-type: LLM orientation
-effort: "less than 10 minutes"
+archived: true
+listed: false
+sitemap: false
+searchable: false
 tools:
   - Claude Opus 5
   - Gemini Flash Lite
-level: any
 author: "Jonathan Seyfried"
 tags:
   - prompting
@@ -29,9 +29,11 @@ card_order: 20
 
 {% include typography/section-accent.html %}
 
+**Archived comparison · September 2026.** This records two answers to one question. For a check you can use with any model, see [How to check AI results in research]({{ '/methods/#check-a-quotation' | relative_url }}).
+
 {% include typography/sketch-info.html %}
 
-I gave the free tier of Gemini and a paid tier of Claude the same question about court ceremony in Huizinga's *The Waning of the Middle Ages*. I wanted a passage I could check, with a page number. The responses differed considerably.
+I gave the free tier of Gemini and a paid tier of Claude the same question about court ceremony in Huizinga's *The Waning of the Middle Ages*. I wanted a passage I could check, with a page number. This comparison took less than ten minutes, and the responses differed considerably.
 
 ## The Prompt
 

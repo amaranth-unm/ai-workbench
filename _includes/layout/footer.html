@@ -1,18 +1,15 @@
-<footer class="site-footer site-footer-sketchbook">
-  <div class="container">
-    <div class="footer-bottom">
-      <div class="footer-bottom-brand">
-        <a href="http://amaranth.unm.edu"><span class="footer-brand">amaranth</span></a>
-        <span class="footer-sep">·</span>
-        <span>Expanding digital horizons in the humanities</span>
-        <span class="footer-sep">·</span>
-        <span>Made with <span class="footer-heart">&hearts;</span> in ABQ</span>
-      </div>
-      <div class="footer-bottom-contact">
-        <a href="mailto:amaranth@unm.edu">amaranth@unm.edu</a>
-        <span class="footer-sep">·</span>
-        <span>Mesa Vista Hall, Room 2068 · University of New Mexico</span>
-      </div>
-    </div>
+{% comment %}Shared footer, no parameters. Usage: {% include layout/footer.html %}{% endcomment %}
+<footer class="site-footer">
+  <div class="footer-identity">
+    <a class="footer-brand" href="{{ '/' | relative_url }}">AI Workbench</a>
+    <a href="{{ '/contribute.html' | relative_url }}">Share an example</a>
+    <a href="https://amaranth.unm.edu/ai/">AI workshops and resources at UNM</a>
+    <a href="{{ '/workshops/' | relative_url }}">UNM workshop calendar</a>
+  </div>
+  <div class="footer-contact">
+    <a href="https://amaranth.unm.edu/">Amaranth <span aria-hidden="true">↗</span></a>
+    <a href="mailto:amaranth@unm.edu">amaranth@unm.edu</a>
+    <span>Mesa Vista Hall, Room 2068 · University of New Mexico</span>
+    <span>Made with <span class="footer-heart">♥</span> in ABQ</span>
   </div>
 </footer>

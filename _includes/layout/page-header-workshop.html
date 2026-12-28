@@ -1,0 +1,61 @@
+{% comment %}
+  Captioned illustration and title for the workshop calendar, event pages, tutorials and examples.
+  Usage: {% include layout/page-header-workshop.html artwork=artwork tutorial=primary_tutorial %}
+  artwork: the page supplying header-image, header-caption and header-flip.
+  tutorial: optional primary tutorial for a workshop event.
+  The current page supplies its own title, subtitle, and optional eyebrow.
+{% endcomment %}
+{% assign plate = include.artwork %}
+{% assign label = page.header-eyebrow %}
+{% if page.layout == 'workshop' %}
+  {% assign on = page.date | date: '%b %-d, %Y' %}
+  {% assign label = 'Workshop at UNM · ' | append: on %}
+{% elsif page.url == '/workshops/' %}
+  {% assign label = 'Workshops' %}
+{% elsif page.url contains '/examples/' or page.url contains 'practice-texts' %}
+  {% assign label = 'Worked example' %}
+{% elsif page.url contains '/tutorials/' %}
+  {% if page.archived %}
+    {% assign label = 'Archived exercises' %}
+  {% else %}
+    {% assign label = 'Tutorials' %}
+  {% endif %}
+{% elsif page.url contains '/workshops/' %}
+  {% assign label = 'Workshops' %}
+{% endif %}
+<header class="wb-hero{% unless plate.header-image %} wb-hero--text{% endunless %}">
+  <div>
+    {% if label %}<p class="wb-label">{{ label | escape }}</p>{% endif %}
+    <h1>{{ page.header-title | default: page.title }}</h1>
+    {% if page.header-subtitle %}<p class="wb-question">{{ page.header-subtitle }}</p>{% endif %}
+    {% if page.layout == 'workshop' %}
+      <p class="wb-intro">{{ page.summary | escape }}</p>
+      {% assign today = site.time | date: "%Y-%m-%d" %}
+      {% assign guide = include.tutorial %}
+      {% assign release_day = guide.available | date: "%Y-%m-%d" %}
+      <div class="wb-hero-actions">
+        {% if guide and guide.published != false %}
+          {% if guide.available and release_day > today %}
+            <a class="wb-action" href="#event-details">Event details <span aria-hidden="true">↓</span></a>
+            <p class="wb-release-note">Tutorial available {{ guide.available | date: "%B %-d, %Y" }}</p>
+          {% else %}
+            <a class="wb-action" href="{{ guide.url | relative_url }}">Open the tutorial <span aria-hidden="true">→</span></a>
+            {% if page.materials.size > 1 or page.example_url %}
+              <a class="wb-action-secondary" href="#try-it-yourself">More materials <span aria-hidden="true">↓</span></a>
+            {% endif %}
+          {% endif %}
+        {% else %}
+          <a class="wb-action" href="#event-details">Event details <span aria-hidden="true">↓</span></a>
+        {% endif %}
+      </div>
+    {% elsif page.start_label %}
+      <a class="wb-action" href="#introduction">{{ page.start_label | escape }} <span aria-hidden="true">↓</span></a>
+    {% endif %}
+  </div>
+  {% if plate.header-image %}
+    <figure class="wb-plate{% if plate.header-flip %} wb-plate--mirrored{% endif %}">
+      <img src="{{ plate.header-image | relative_url }}" alt="">
+      {% if plate.header-caption %}<figcaption>{{ plate.header-caption }}</figcaption>{% endif %}
+    </figure>
+  {% endif %}
+</header>

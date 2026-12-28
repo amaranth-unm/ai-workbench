@@ -1,8 +1,8 @@
 # AI Workbench
 
-Research experiments with AI at the University of New Mexico: working with sources, bibliographies, maps, models, and drafts, with concrete results, checks, and limitations.
+Amaranth's research examples, workshops, self-paced tutorials and brown bag series at the University of New Mexico.
 
-Intended site URL: https://amaranth.unm.edu/ai-workbench/.
+The site lives at [AI Workbench](https://amaranth.unm.edu/ai-workbench/).
 
 ## Edit and preview
 
@@ -18,8 +18,15 @@ Open http://localhost:4004/ai-workbench/. Build with `LANG=en_US.UTF-8 LC_ALL=en
 
 This is a standalone Jekyll site. It has its own configuration, assets, includes, layouts, search index, tags, navigation, and contribution guide. It does not depend on the AI Sketchbook source folder.
 
-## Publish
+## Workshops and tutorials
 
-This folder lives beside `ai-sketchbook` as `ai-workbench`. Create the `amaranth-unm/ai-workbench` repository, push these files, and configure GitHub Pages in the same way as AI Sketchbook. Confirm the production URL works before publishing the teaching site's research redirects.
+Edit workshop events in `workshops/`, practice files and procedures in
+`tutorials/`, and documented examples in `research/`. Each event links to
+its materials. Follow the [maintenance guide](MAINTAINING.md) and
+[session style guide](SESSION-STYLE.md) for page fields.
+The `sessions/` and `series/` routes keep old links working. Edit tutorial
+source in `tutorials/` and keep original direct download paths available.
+
+The retired `reliable-ai` site serves compatibility redirects and old direct file links. Keep new content here. When changing a previously published address, preserve its Workbench URL and update any applicable old redirect to point directly to the new destination.
 
 For classroom activities and assignments, visit [AI Sketchbook](https://amaranth.unm.edu/ai-sketchbook/).

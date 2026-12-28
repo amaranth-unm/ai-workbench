@@ -1,0 +1,243 @@
+/* Workshop components retain their semantic tokens. The palette and type are
+   defined in the same vars.css as the research library and presentations. */
+:root {
+  --rubric-red: var(--red);
+  --rubric-red-light: var(--red-dark);
+  --rubric-red-dark: var(--red-dark);
+  --ink-black: var(--ink);
+  --parchment: var(--panel);
+  --parchment-pale: var(--paper);
+  --ochre: var(--muted);
+  --ochre-light: var(--rule);
+  --gilt: var(--red);
+  --bistre: var(--ink);
+  --bg-page: var(--paper);
+  --bg-card: var(--panel);
+  --bg-code: var(--panel);
+  --bg-code-block: var(--ink);
+  --text-code-block: var(--paper);
+  --bg-prompt: var(--ink);
+  --text-lede: var(--ink);
+  --text-kicker: var(--red);
+  --text-h1: var(--ink);
+  --text-h2: var(--ink);
+  --text-h3: var(--ink);
+  --text-h4: var(--ink);
+  --text-h5: var(--ink);
+  --text-on-dark: var(--paper);
+  --accent-primary-dark: var(--red-dark);
+  --accent-border: var(--red);
+  --interactive-hover: var(--red-dark);
+  --interactive-hover-bg: var(--red-dark);
+  --interactive-subtle: var(--panel);
+  --interactive-subtle-hover: var(--wash);
+  --border-medium: var(--rule);
+  --button-bg: var(--red);
+  --button-text: var(--white);
+  --button-hover-bg: var(--red-dark);
+  --card-bg: var(--paper);
+  --card-border: var(--rule);
+  --card-hover-border: var(--red);
+  --card-heading-color: var(--ink);
+  --card-text-color: var(--dark-gray);
+  --bg-section-alt: var(--panel);
+  --bg-section-alt-flat: var(--panel);
+  --bg-section-cool: var(--panel);
+  --bg-section-warm: var(--ink);
+  --text-section-alt-heading: var(--ink);
+  --text-section-cool-heading: var(--ink);
+  --bg-editorial-note: var(--panel);
+  --border-editorial-note: var(--red);
+  --metadata-border: var(--rule);
+  --error: var(--red-dark);
+  --info: var(--muted);
+  --success: var(--focus);
+  --warning: var(--red);
+  --warning-bg: var(--wash);
+}
+h1, h2, h3, h4 { letter-spacing: -.033em; text-wrap: balance; }
+h2 { font-size: clamp(1.65rem, 2.6vw, 2.15rem); }
+h3 { font-size: clamp(1.3rem, 2vw, 1.55rem); }
+.prompt-text { background: var(--bg-prompt); }
+
+/* ===== Buttons ===== */
+/* Primary is the filled red; secondary is the same red as an outline, so the
+   page's main action is obvious when the two sit side by side. */
+.btn-secondary,
+.btn-secondary:visited {
+  color: var(--rubric-red);
+  background: transparent;
+  box-shadow: inset 0 0 0 1.5px var(--rubric-red);
+}
+
+.btn-secondary:hover,
+.btn-secondary:visited:hover {
+  color: var(--parchment-pale);
+  background: var(--rubric-red);
+}
+
+/* ===== Callouts ===== */
+.rule {
+  border-left-color: var(--rubric-red);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+}
+
+/* Markdown wraps the callout text in a <p>, whose bottom margin left the box
+   visibly heavier at the bottom than the top. */
+.rule > :last-child {
+  margin-bottom: 0;
+}
+
+
+/*****************************************************
+VERTICAL RHYTHM
+*****************************************************/
+/* .container is a CSS grid, and margins between grid items never collapse,
+   so every gap on the page was the sum of two unrelated margins: a heading
+   sat 18px above a paragraph but 53px above a callout, and the space before
+   an h2 ran anywhere from 60 to 88px depending on what preceded it.
+
+   One rule instead: blocks space themselves with margin-bottom only, and
+   headings own the space above them. Framed blocks (callouts, prompts,
+   quotations, tables) get a little more air on both sides than prose does. */
+:root {
+  --flow: 1.5rem;          /* between paragraphs, lists, and the like */
+  --flow-framed: 2rem;     /* around boxed or indented blocks */
+}
+
+/* Room under the page header and above the footer. The first paragraph was
+   sitting flush against the header image. */
+main > .container {
+  padding-top: 3rem;
+  padding-bottom: 4.5rem;
+}
+
+.container > * {
+  margin-top: 0;
+  margin-bottom: var(--flow);
+}
+
+.container > :is(.rule, .keypoint, .takeaways, .reminder, .prompt, .demo, .next-session, blockquote, table, details, .highlight, pre, .evidence-note, .tax) {
+  margin-bottom: var(--flow-framed);
+}
+
+/* Prose above a framed block leaves only --flow, so top it up to match the
+   space below. Framed after framed already has the full gap. */
+.container > :is(p:not(.lead), ul, ol) + :is(.rule, .keypoint, .takeaways, .reminder, .prompt, .demo, .next-session, blockquote, table, details, .highlight, pre, .evidence-note, .tax) {
+  margin-top: calc(var(--flow-framed) - var(--flow));
+}
+
+/* A paragraph that introduces a list stays with it. */
+.container > p:has(+ :is(ul, ol)) {
+  margin-bottom: 0.75rem;
+}
+
+.container > .lead {
+  margin-bottom: 2rem;
+}
+
+.container > h2 {
+  /* --space-above is what the heading adds on top of the preceding block's
+     own margin-bottom, because .container is a grid and margins don't
+     collapse. So the rendered gap is --flow + --space-above (3rem above an h2
+     after a paragraph), and the calc() rules below keep that same total after
+     framed blocks and the lede. */
+  --space-above: 1.5rem;
+  margin-top: var(--space-above);
+  margin-bottom: 1rem;
+}
+
+.container > h3 {
+  --space-above: 1rem;
+  margin-top: var(--space-above);
+  margin-bottom: 0.75rem;
+}
+
+.container > h4 {
+  --space-above: 0.5rem;
+  margin-top: var(--space-above);
+  margin-bottom: 0.5rem;
+}
+
+/* A heading after a framed block or the lede would otherwise inherit their
+   larger bottom margin on top of its own. */
+.container > :is(.rule, .keypoint, .takeaways, .reminder, .prompt, .demo, .next-session, blockquote, table, details, .highlight, pre, .evidence-note, .tax) + :is(h2, h3, h4) {
+  margin-top: calc(var(--space-above) - (var(--flow-framed) - var(--flow)));
+}
+
+.container > .lead + :is(h2, h3, h4) {
+  margin-top: calc(var(--space-above) - (2rem - var(--flow)));
+}
+
+/* Whatever follows a heading belongs to it: no extra space of its own. */
+.container > :is(h2, h3, h4) + * {
+  margin-top: 0;
+}
+
+/* Consecutive headings (a section title straight into its first subsection)
+   shouldn't open a full section gap between them. */
+.container > h2 + :is(h3, h4) {
+  margin-top: 0.5rem;
+}
+
+.container > hr {
+  margin-top: 0.5rem;
+  margin-bottom: 2.5rem;
+}
+
+/* The rule already marks the section break; the heading after it doesn't
+   need its own gap stacked on top. */
+.container > hr + :is(h2, h3, h4) {
+  margin-top: 0;
+}
+
+.container > :first-child {
+  margin-top: 0;
+}
+
+.container > :last-child {
+  margin-bottom: 0;
+}
+
+
+/*****************************************************
+COMPONENT SPACING
+*****************************************************/
+
+/* Blockquotes carry the practice texts and the sample policy: documents a
+   reader will paste, so they should read like a printed page. typography.css
+   set them as 120% italic sans, 80% wide and centred, with the last
+   paragraph's margin left inside the rule — long italic runs were hard to
+   read and each quote ended in a band of empty space. */
+.container > blockquote {
+  max-width: none;
+  margin-left: 0;
+  margin-right: 0;
+  padding: 0.25rem 0 0.25rem 1.5rem;
+  font-family: var(--font-serif);
+  font-size: 1.2rem;
+  font-style: normal;
+  line-height: 1.55;
+  border-left: 3px solid var(--ochre-light);
+}
+
+.container > blockquote > :last-child {
+  margin-bottom: 0;
+}
+
+.container > blockquote p {
+  margin-bottom: 0.9rem;
+}
+
+/* Session cards: the title was forced to capitals, which Garamond doesn't
+   wear well at this size. */
+.toc-row h3 {
+  font-size: 1.6rem;
+  font-weight: 500;
+  text-transform: none;
+  margin-bottom: 0.35rem;
+}
+
+.toc-kicker + h3 {
+  margin-top: 0.2rem;
+}

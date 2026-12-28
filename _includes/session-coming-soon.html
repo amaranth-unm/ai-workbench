@@ -1,0 +1,7 @@
+{% comment %}
+  Placeholder shown for a tutorial before its optional available date.
+  Usage: {% include session-coming-soon.html %} (no parameters)
+{% endcomment %}
+<p class="lead">Coming soon. This tutorial will be available on {{ page.available | date: "%B %-d, %Y" }}.</p>
+<p>{{ page.summary | escape }}</p>
+<p><a href="{{ '/tutorials/' | relative_url }}">← Browse available tutorials</a></p>

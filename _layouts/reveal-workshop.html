@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  {% assign deck_type = "Slides" %}
+  {% if page.archived %}{% assign deck_type = "Presentation Archive" %}{% endif %}
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ page.title | escape }} · {{ deck_type }} | {{ site.title | escape }}</title>
+  <meta name="description" content="{{ page.summary | escape }}">
+  {% if page.published == false or page.archived %}<meta name="robots" content="noindex">{% endif %}
+  <meta property="og:title" content="{{ page.title | escape }} · {{ deck_type }} | {{ site.title | escape }}">
+  <meta property="og:description" content="{{ page.summary | escape }}">
+  <meta property="og:url" content="{{ page.url | absolute_url }}">
+  <link rel="canonical" href="{{ page.url | absolute_url }}">
+  <link rel="icon" href="{{ '/favicon.ico' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/vendor/reveal.js-5.2.1/dist/reset.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/vendor/reveal.js-5.2.1/dist/reveal.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/workshop/base.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/vars.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/workshop/themes/rubric.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/workshop/reveal-workshop.css' | relative_url }}">
+</head>
+<body class="workshop-deck">
+  <nav class="deck-nav" aria-label="Presentation resources">
+    <div class="deck-identity">
+      <a class="deck-brand" href="{{ '/' | relative_url }}">AI Workbench</a>
+      {% if page.archived %}<span class="deck-archive-label">Archived slides</span>{% endif %}
+    </div>
+    <a href="{{ page.tutorial | relative_url }}">{% if page.archived %}Read the tutorial{% else %}Full tutorial{% endif %}</a>
+    <button type="button" data-deck-overview aria-label="Show all slides">All slides</button>
+  </nav>
+  <noscript><p class="deck-noscript">Slides require JavaScript. <a href="{{ page.tutorial | relative_url }}">Read the complete tutorial.</a></p></noscript>
+  <nav class="deck-index" id="deck-index" aria-label="Slides" hidden><ol></ol></nav>
+  <div class="reveal">
+    <div class="slides">
+{{ content }}
+    </div>
+  </div>
+  <script src="{{ '/assets/vendor/reveal.js-5.2.1/dist/reveal.js' | relative_url }}"></script>
+  <script src="{{ '/assets/vendor/reveal.js-5.2.1/plugin/notes/notes.js' | relative_url }}"></script>
+  <script src="{{ '/assets/js/prompt-copy.js' | relative_url }}"></script>
+  <script src="{{ '/assets/js/reveal-workshop.js' | relative_url }}"></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+{% comment %}
+  Workshop events whose materials include the current tutorial.
+  Usage: {% include tutorials/related-workshops.html %} (no parameters)
+{% endcomment %}
+{% assign events = site.pages | where: 'layout', 'workshop' | where_exp: 'event', 'event.materials contains page.url' | where_exp: 'event', 'event.published != false' | sort: 'date' | reverse %}
+{% if events.size > 0 %}
+<div class="session-byline">
+  Related workshop{% if events.size > 1 %}s{% endif %} · {% for event in events %}<a href="{{ event.url | relative_url }}">{{ event.title }} workshop ({{ event.date | date: '%b %-d, %Y' }})</a>{% unless forloop.last %}, {% endunless %}{% endfor %}
+</div>
+{% endif %}

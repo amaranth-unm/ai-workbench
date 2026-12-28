@@ -1,0 +1,59 @@
+{% comment %}
+  Source and result previews for the manuscript and recorded literature review.
+  Usage: {% include layout/home-workflow-glimpses.html %} (no parameters)
+  Same pair markup as layout/census-example.html: a "Before" and an "After" figure with an
+  arrow between them, under an h2.
+{% endcomment %}
+<section id="handwriting-workflow" class="home-example" aria-labelledby="handwriting-workflow-title">
+  <div class="home-example-description">
+    <h2 id="handwriting-workflow-title">Find a passage in a 300-page register</h2>
+    <p>The draft was good enough to help locate a letter about troop movements. Would we cite the date from the transcription? Having seen what happened to some of the dates, we’d go back to the folio.</p>
+  </div>
+  <div class="home-example-preview home-artifact-pair">
+    <figure>
+      <span class="home-artifact-step">Before</span>
+      <a class="home-artifact-image" href="{{ '/research/images/apr-11-aca-cr-r2053-f4r-violant-img10.jpg' | relative_url }}">
+        <img class="home-artifact-folio" src="{{ '/research/images/apr-11-aca-cr-r2053-f4r-violant-img10.jpg' | relative_url }}" width="1072" height="1417" loading="lazy" alt="Folio 4 recto from Register 2053, with tightly spaced medieval Catalan handwriting">
+      </a>
+      <figcaption>Manuscript folio · ACA CR R2053 f4r</figcaption>
+    </figure>
+    <span class="home-artifact-arrow" aria-hidden="true"></span>
+    <figure>
+      <span class="home-artifact-step home-artifact-step--after">After</span>
+      <a class="home-artifact-image" href="https://jonathanseyfried.net/historians-notebook-s1-episodes/pdfs/e108-openclaw-pipeline-f4r.pdf#page=3">
+        <img src="{{ '/assets/images/workflows/folio-4r-draft.png' | relative_url }}" width="720" height="468" loading="lazy" alt="Draft reading of document 2 from folio 4r. L[a] Reyna Darago. Nouelam[en]t hauem entes / que vosaltres ab lo companyes de p[er]ce capitans.">
+      </a>
+      <figcaption>Excerpt from the searchable draft</figcaption>
+    </figure>
+  </div>
+  <div class="home-example-followup">
+    <p><a href="{{ '/research/atr-paleography.html' | relative_url }}">Read the handwriting example</a></p>
+  </div>
+</section>
+
+<section id="literature-review-workflow" class="home-example" aria-labelledby="literature-review-workflow-title">
+  <div class="home-example-description">
+    <h2 id="literature-review-workflow-title">Trace a claim back to one page</h2>
+    <p>Our draft claimed that <em>only</em> one article brought the humanities into the discussion of AI through ethics. An awful lot depends on that <em>only</em>. A note pointed us to page 17 of a second article.</p>
+  </div>
+  <div class="home-example-preview home-artifact-pair">
+    <figure>
+      <span class="home-artifact-step">Before</span>
+      <a class="home-artifact-image" href="{{ '/tutorials/understanding-agentic-ai/extended-exercises.html#step-4' | relative_url }}">
+        <img src="{{ '/assets/images/workflows/literature-draft-p04.png' | relative_url }}" width="720" height="468" loading="lazy" alt="Version two of the synthesis. Point P04 asks whether the humanities enter AI chiefly through ethics and records that S01 now stands alone.">
+      </a>
+      <figcaption>Draft synthesis · P04</figcaption>
+    </figure>
+    <span class="home-artifact-arrow" aria-hidden="true"></span>
+    <figure>
+      <span class="home-artifact-step home-artifact-step--after">After</span>
+      <a class="home-artifact-image" href="{{ '/tutorials/understanding-agentic-ai/extended-exercises.html#demo-agentic-checks-file' | relative_url }}">
+        <img src="{{ '/assets/images/workflows/literature-source-check.png' | relative_url }}" width="720" height="468" loading="lazy" alt="Finding C01 points to source S03, page 17. The checker says S03 also routes the humanities through ethics in its institutional section.">
+      </a>
+      <figcaption>Recorded source check · C01</figcaption>
+    </figure>
+  </div>
+  <div class="home-example-followup">
+    <p><a href="{{ '/tutorials/understanding-agentic-ai/#step-5' | relative_url }}">Read the literature review example</a></p>
+  </div>
+</section>

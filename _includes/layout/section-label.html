@@ -1,0 +1,10 @@
+{% comment %}
+  Section label above the authored Markdown title. Usage: {% include layout/section-label.html %}
+{% endcomment %}
+{% case page.dir %}
+  {% when '/research/' %}
+    {% if page.url == '/research/' %}<p class="wb-label">Research at UNM</p>
+    {% else %}<a class="wb-label" href="{{ '/research/' | relative_url }}">← Research Examples</a>{% endif %}
+  {% when '/methods/' %}<p class="wb-label">Methods</p>
+  {% else %}<p class="wb-label">AI Workbench · UNM</p>
+{% endcase %}

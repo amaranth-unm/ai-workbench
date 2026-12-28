@@ -1,0 +1,24 @@
+{% comment %}
+  Structured data for confirmed, upcoming workshops with an explicit time and address.
+  Usage: {% include workshop-event.html %} (no parameters)
+{% endcomment %}
+{% assign event = page.event %}
+{% if event.start and event.end and event.address and page.location %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Event",
+  "name": {{ page.title | jsonify }},
+  "description": {{ page.summary | jsonify }},
+  "url": {{ page.url | absolute_url | jsonify }},
+  "startDate": {{ event.start | jsonify }},
+  "endDate": {{ event.end | jsonify }},
+  "location": {
+    "@type": "Place",
+    "name": {{ page.location | jsonify }},
+    "address": {{ event.address | jsonify }}
+  },
+  "organizer": {"@type": "Organization", "name": "Amaranth", "url": "https://amaranth.unm.edu/"}
+}
+</script>
+{% endif %}

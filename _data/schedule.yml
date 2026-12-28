@@ -1,0 +1,16 @@
+# Reserve dates with no workshop yet. Once announced, use the event slug
+# under workshops/. The event page owns its date, time and location.
+- date: 2026-09-23
+  workshop: editorial-assistant
+- date: 2026-10-14
+  workshop: transcribing-handwritten-documents
+- date: 2026-10-21
+  workshop: audit-trails-for-ai-agents
+- date: 2026-11-05
+  workshop: understanding-agentic-ai
+- date: 2026-11-11
+  workshop: mapping-with-ai
+- date: 2026-11-18
+  workshop: building-websites-with-ai
+- date: 2026-12-02
+  workshop: local-ai

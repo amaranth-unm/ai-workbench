@@ -1,0 +1,11 @@
+{% comment %}
+  A research example’s title and opening paragraph, with optional figure HTML.
+  Usage: {% include layout/research-opening.html lede=opening figure=source_figure %}
+{% endcomment %}
+<header class="research-opening{% if include.figure %} research-opening--with-figure{% endif %}">
+  <div>
+    <h1 id="{{ page.title | slugify }}">{{ page.title | escape }}</h1>
+    <p class="lede">{{ include.lede | escape }}</p>
+  </div>
+  {{ include.figure }}
+</header>

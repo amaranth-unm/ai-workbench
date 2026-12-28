@@ -82,7 +82,7 @@
 }
 
 .sketch-info dd {
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: var(--font-body);
   font-size: var(--text-md);
   color: var(--dark-gray);
   margin: 0;
@@ -122,7 +122,7 @@
 /* ─── Pullquote ───────────────────────────────────────────────────────────── */
 .pullquote {
   position: relative;
-  font-family: 'IM Fell English', Georgia, serif;
+  font-family: var(--font-serif);
   font-size: clamp(1.5rem, 3.2vw, 2.1rem);   /* ~1.85× body; IM Fell's small x-height reads small */
   font-style: italic;
   line-height: 1.42;
@@ -137,7 +137,7 @@
   top: -0.05em;
   left: -0.05em;
   z-index: 0;
-  font-family: 'IM Fell English', Georgia, serif;
+  font-family: var(--font-serif);
   font-size: 14rem;
   line-height: 0.8;
   color: var(--terra);
@@ -156,7 +156,7 @@
 /* ─── Callouts ────────────────────────────────────────────────────────────── */
 .callout {
   border-left: 3px solid var(--sunset);
-  background: rgba(237, 139, 0, 0.05);
+  background: var(--panel);
   padding: 1rem 1.25rem;
   /* The content column is a grid, so margins don't collapse: a small top margin
      plus the preceding paragraph's bottom margin matches the 1.75rem below. */
@@ -166,18 +166,17 @@
 
 .callout-warning {
   border-left-color: var(--terra);
-  background: rgba(192, 81, 49, 0.05);
+  background: var(--panel);
 }
 
 .callout-tip {
   border-left-color: var(--turquoise);
-  background: rgba(0, 122, 134, 0.05);
+  background: var(--panel);
 }
 
 .callout-prompt {
   border-left: 3px solid var(--mesa);
   background: var(--light-gray);
-  transform: rotate(-0.2deg);
   transform-origin: left center;
 }
 
@@ -213,6 +212,43 @@
   margin-top: 0.5rem;
 }
 
+/* Full replies accompany the excerpts on research pages. */
+.demo-disclosure {
+  border-block: 1px solid var(--rule);
+  margin-block: var(--spacing-xs) var(--spacing-md);
+}
+
+.demo-disclosure summary {
+  color: var(--red-dark);
+  cursor: pointer;
+  font-weight: 600;
+  padding-block: var(--spacing-xs);
+}
+
+.demo-disclosure .demo { margin: 0 0 var(--spacing-sm); }
+.demo-disclosure .demo-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .25rem var(--spacing-sm);
+  align-items: baseline;
+  margin-block: var(--spacing-xs) var(--spacing-sm);
+}
+.demo-disclosure .demo-label { font-weight: 600; }
+.demo-disclosure .demo-meta,
+.demo-disclosure .demo-note { color: var(--muted); font-size: var(--text-sm); }
+.demo-disclosure :is(pre, .highlight) { overflow-x: auto; }
+.demo-disclosure pre,
+.figure-wrap__text pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.demo-disclosure table { width: 100%; border-collapse: collapse; }
+.demo-disclosure :is(th, td) {
+  padding: .3rem var(--spacing-xs);
+  border-bottom: 1px solid var(--rule);
+  text-align: start;
+}
+
 
 /* ─── Blockquote ──────────────────────────────────────────────────────────── */
 .sketchbook-blockquote {
@@ -243,8 +279,8 @@
 /* ─── Code blocks ────────────────────────────────────────────────────────── */
 code {
   color: var(--terra);
-  background-color: rgba(214, 164, 97, 0.12);
-  border-color: rgba(214, 164, 97, 0.35);
+  background-color: var(--panel);
+  border-color: var(--rule);
   border-radius: 2px;
 }
 
@@ -294,7 +330,7 @@ pre.highlight {
 
 figure figcaption,
 figure figcaption p {
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: var(--font-body);
   font-size: var(--text-xs);
   color: var(--muted-gray);
   line-height: 1.45;
@@ -315,8 +351,8 @@ figure.left {
 
 figure.right img,
 figure.left img {
-  border-radius: 10px;
-  box-shadow: 3px 4px 14px rgba(0, 0, 0, 0.18);
+  border-radius: var(--radius-sm);
+  box-shadow: none;
 }
 
 .figure-wrap {
@@ -367,43 +403,6 @@ figure.left img {
     flex-basis: auto;
     width: 100%;
   }
-}
-
-
-/* ─── Sketch info: status meter ───────────────────────────────────────────── */
-.sketch-status {
-  display: flex;
-  align-items: center;
-  gap: 0.55rem;
-}
-
-.sketch-status-meter {
-  display: inline-flex;
-  gap: 3px;
-}
-
-.sketch-status-dot {
-  width: 0.55rem;
-  height: 0.55rem;
-  border-radius: 50%;
-  border: 1.5px solid var(--terra-dark);
-  background: transparent;
-}
-
-.sketch-status-dot.is-filled { background: var(--terra-dark); }
-
-.sketch-info--policy .sketch-status-dot            { border-color: var(--indigo); }
-.sketch-info--policy .sketch-status-dot.is-filled  { background: var(--indigo); }
-.sketch-info--research .sketch-status-dot           { border-color: var(--turquoise); }
-.sketch-info--research .sketch-status-dot.is-filled { background: var(--turquoise); }
-
-/* Same type as .sketch-tag (cards.css), minus the box */
-.sketch-status-text {
-  font-family: var(--font-mono);
-  font-size: var(--text-label);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--mid-gray);
 }
 
 
@@ -487,4 +486,266 @@ figure.left img {
 /* ─── Related sketches ────────────────────────────────────────────────────── */
 .sketch-related {
   margin: 0 0 var(--spacing-lg);
+}
+
+/* Homepage activities with their source materials and follow-through links. */
+.home-example {
+  display: grid;
+  grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr);
+  grid-template-rows: auto 1fr;
+  grid-template-areas: "description preview" "followup preview";
+  column-gap: 7%;
+  row-gap: var(--spacing-sm);
+  align-items: start;
+  padding-block: clamp(2rem, 4vw, 3rem);
+  border-top: 1px solid var(--rule);
+}
+.home-example h2 {
+  font-size: clamp(1.65rem, 2.7vw, 2.65rem);
+  line-height: 1.1;
+  margin: 0 0 var(--spacing-md);
+  text-wrap: balance;
+}
+.home-example-description { grid-area: description; }
+.home-example-preview { grid-area: preview; }
+.home-example-followup { grid-area: followup; }
+.home-example-description p,
+.home-example-followup p:last-child { margin-bottom: 0; }
+.home-example-followup details { margin-bottom: var(--spacing-md); }
+.home-example summary { cursor: pointer; color: var(--red); font-weight: 600; }
+.home-example summary:hover { color: var(--red-dark); }
+.home-example details p { margin-top: var(--spacing-sm); }
+.home-example figure { width: 100%; margin: 0; }
+.home-example:last-of-type { border-bottom: 1px solid var(--rule); }
+/* Pair the source and result in the homepage examples. Each picture carries a
+   tab that says Before or After and an arrow sits between the two, so the pair
+   reads as a change with no sentence to say so. A figure's tab, picture and
+   caption share their rows with the figure beside it (subgrid), which keeps
+   the arrow level with the pictures however long a caption runs. */
+.home-artifact-pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  grid-template-rows: auto auto auto;
+  column-gap: .75rem;
+}
+.home-artifact-pair > figure {
+  display: grid;
+  grid-row: 1 / span 3;
+  grid-template-rows: subgrid;
+}
+.home-artifact-pair > figure:first-child { grid-column: 1; }
+.home-artifact-pair > figure:last-child { grid-column: 3; }
+.home-artifact-step {
+  justify-self: start;
+  padding: .3rem .6rem;
+  background: var(--ink);
+  color: var(--white);
+  font: var(--text-label)/1.3 var(--font-mono);
+  letter-spacing: .075em;
+  text-transform: uppercase;
+}
+.home-artifact-step--after { background: var(--red); }
+/* The arrow is drawn: a line, and two sides of a small square for its head. */
+.home-artifact-arrow {
+  position: relative;
+  grid-column: 2;
+  grid-row: 2;
+  align-self: center;
+  width: 1.5rem;
+  height: 2px;
+  background: var(--ink);
+}
+.home-artifact-arrow::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 0;
+  width: .5rem;
+  height: .5rem;
+  border-top: 2px solid var(--ink);
+  border-right: 2px solid var(--ink);
+  transform: translateY(-50%) rotate(45deg);
+}
+/* On a phone the two pictures stack, and the arrow points down. */
+@media (max-width: 30rem) {
+  .home-artifact-pair {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+  }
+  .home-artifact-pair > figure,
+  .home-artifact-pair > figure:first-child,
+  .home-artifact-pair > figure:last-child {
+    display: block;
+    grid-column: 1;
+    grid-row: auto;
+  }
+  .home-artifact-step { display: inline-block; vertical-align: bottom; }
+  .home-artifact-arrow {
+    grid-column: 1;
+    grid-row: auto;
+    justify-self: center;
+    margin-block: 1.25rem 1.5rem;
+    transform: rotate(90deg);
+  }
+}
+.home-artifact-image {
+  position: relative;
+  display: grid;
+  align-items: center;
+  aspect-ratio: 20 / 13;
+  overflow: hidden;
+  background: var(--panel);
+  border: 1px solid var(--rule);
+}
+.home-artifact-pair .home-artifact-image > img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.home-artifact-image > .home-artifact-folio { object-position: 50% 80%; }
+/* The census chart is drawn to fit its frame. */
+.home-artifact-image > .census-trend-plot:not([hidden]) {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.home-artifact-image--toc { background: var(--white); }
+/* Show only the first entry in the 1080px contents and BibTeX capture. */
+.home-artifact-toc-detail {
+  position: relative;
+  display: block;
+  aspect-ratio: 330 / 82;
+  overflow: hidden;
+}
+.home-artifact-image .home-artifact-toc-detail > img {
+  position: absolute;
+  top: -40.2%;
+  left: -84.2%;
+  width: 327.3%;
+  height: auto;
+  max-width: none;
+}
+.chapter-sample, .census-chart {
+  padding: 1.6rem 1.8rem;
+  background: var(--panel);
+  border-top: 3px solid var(--red);
+}
+.chapter-comparison {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: var(--spacing-sm);
+}
+.chapter-sample { padding: var(--spacing-sm); }
+.chapter-sample > :last-child { margin-bottom: 0; }
+.chapter-sample dl {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: .3rem var(--spacing-sm);
+  margin-bottom: 0;
+}
+.chapter-sample dt { font-weight: 600; }
+.chapter-sample dd { margin: 0; }
+.census-annotated-scan {
+  display: grid;
+  grid-template-columns: minmax(0, 25rem) minmax(0, 8.75rem);
+  justify-content: center;
+  gap: var(--spacing-xs) var(--spacing-sm);
+  margin-bottom: var(--spacing-sm);
+}
+.census-scan { display: block; position: relative; }
+.census-scan img { display: block; width: 100%; height: auto; }
+/* Position the bracket on the Santa Fe rows in the 622 × 570 scan. */
+.census-scan-bracket {
+  position: absolute;
+  inset-block-start: 53.6%;
+  inset-inline-start: 55.5%;
+  width: 2.1%;
+  height: 5.1%;
+  border: 2px solid var(--focus);
+  border-inline-end: 0;
+  pointer-events: none;
+}
+.census-margin-note {
+  position: relative;
+  inset-block-start: 56.2%;
+  transform: translateY(-50%);
+  align-self: start;
+  margin: 0;
+  padding-inline-start: var(--spacing-xs);
+  border-inline-start: 1px solid var(--focus);
+  color: var(--focus);
+  font: var(--text-xs)/1.35 var(--font-body);
+}
+.census-margin-note > * { display: block; }
+.census-margin-note strong { font: italic var(--text-lg)/1.2 var(--font-serif); }
+.census-equation {
+  margin-top: .25rem;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+.research-opening .census-annotated-scan { grid-template-columns: minmax(0, 25rem); }
+.research-opening .census-margin-note {
+  inset-block-start: auto;
+  transform: none;
+  justify-self: end;
+}
+@media (max-width: 34rem) {
+  .census-annotated-scan { grid-template-columns: minmax(0, 25rem); }
+  .census-margin-note {
+    inset-block-start: auto;
+    transform: none;
+    justify-self: end;
+  }
+}
+.census-trends {
+  padding: var(--spacing-sm);
+  background: var(--panel);
+  border-top: 3px solid var(--focus);
+}
+.census-trend-heading { margin: 0 0 var(--spacing-xs); font-weight: 600; }
+.census-trend-plot:not([hidden]) {
+  display: block;
+  width: 100%;
+  height: clamp(13.5rem, 26vw, 16rem);
+}
+.census-trend-note { margin: var(--spacing-xs) 0 0; font-size: var(--text-sm); }
+.census-year-picker { margin-block: var(--spacing-sm); }
+.census-year-picker > summary {
+  color: var(--red-dark);
+  cursor: pointer;
+  font-weight: 600;
+}
+.census-year-picker[open] > summary { margin-bottom: var(--spacing-xs); }
+.census-chart label { display: flex; justify-content: space-between; align-items: center; gap: .5rem; font-weight: 600; }
+.census-chart output { font: var(--text-2xl)/1 var(--font-serif); letter-spacing: -.035em; }
+#census-year { width: 100%; height: 2rem; margin-top: 1rem; accent-color: var(--red); cursor: pointer; }
+.census-ticks { display: flex; justify-content: space-between; margin-bottom: 1.25rem; color: var(--muted); font: var(--text-label)/1.4 var(--font-mono); }
+#census-cities > div {
+  display: grid;
+  grid-template-columns: 6.25rem minmax(0, 1fr) 5.25rem;
+  gap: .65rem;
+  align-items: center;
+  font-size: var(--text-sm);
+  margin-bottom: .5rem;
+}
+#census-cities span:last-child { text-align: right; font: var(--text-xs) var(--font-mono); }
+#census-cities meter { appearance: none; width: 100%; min-width: 0; height: .9rem; border: 0; background: #deded4; }
+#census-cities meter::-webkit-meter-bar { background: transparent; border: 0; border-radius: 0; height: 100%; }
+#census-cities meter::-webkit-meter-optimum-value { background: var(--red); }
+#census-cities meter::-moz-meter-bar { background: var(--red); }
+#census-status { display: block; margin-top: 1.25rem; padding-top: .75rem; border-top: 1px solid var(--rule); font-size: var(--text-sm); }
+@media (max-width: 53rem) {
+  .home-example {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto;
+    grid-template-areas: "description" "preview" "followup";
+    gap: 1.25rem;
+  }
+  .census-chart { padding: 1.25rem 1rem; }
+  #census-cities > div { grid-template-columns: 5.75rem minmax(0, 1fr) 4.75rem; gap: .4rem; }
+  #census-cities span:last-child { font-size: var(--text-label); }
 }

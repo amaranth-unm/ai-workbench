@@ -8,8 +8,16 @@
     {% include typography/sketch-prompt.html label="prompt to give to Copilot" text="..." %}
 
   Parameters:
-    text:  the prompt text (required)
+    text:  the prompt text (or use id)
+    id:    a prompt from _data/prompts.yml (or use text)
     label: small caps label above the prompt (default: "prompt")
 {% endcomment %}
-{% assign sketch_prompt_label = include.label | default: "prompt" %}
-{% include typography/callout.html type="prompt" title=sketch_prompt_label text=include.text %}
+{% assign recorded_prompt = nil %}
+{% if include.id %}{% assign recorded_prompt = site.data.prompts | where: 'id', include.id | first %}{% endif %}
+{% assign sketch_prompt_text = include.text | default: recorded_prompt.text %}
+{% assign sketch_prompt_label = include.label | default: recorded_prompt.label | default: "prompt" %}
+{% if sketch_prompt_text %}
+{% include typography/callout.html type="prompt" title=sketch_prompt_label text=sketch_prompt_text %}
+{% else %}
+<div class="xanthan-warning">Prompt not found: {{ include.id | escape }}.</div>
+{% endif %}

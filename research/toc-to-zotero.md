@@ -4,22 +4,18 @@ title: Table of Contents to Zotero
 summary: "Claude turned a publisher’s table of contents into chapter entries that could be imported into Zotero."
 thumbnail: "images/zotero-toc.png"
 date: 2026-08-21
-status: tested
-type: citation work
-effort: "less than 10 minutes"
 tools:
   - Claude
   - Zotero
-level: any
 author: "Jonathan Seyfried"
 tags:
   - citations
+  - Zotero
   - prompting
   - agentic AI
 results:
-  - extracted data from the Table of Contents
-  - built a file in BibTeX format
-  - imported to Zotero
+  - imported separate chapter records in a single batch
+  - kept page ranges and separate author and editor fields
 what-i-learned:
   - "a publisher’s contents page can supply the records for a batch import"
   - "an import file can avoid entering each chapter separately"
@@ -45,3 +41,12 @@ My test case was *The Oxford Handbook of Public History*. The Zotero browser ext
 Claude produced a BibTeX entry for each chapter, corrected my item-type instruction, and saved the entries in a `.bib` file. In the Claude app, an **Open in Zotero** button imported them into a new collection.
 
 I found no mistakes in this result. Using Opus 4.8, the task took less than ten minutes. It was a good fit for what I needed: transferring a defined set of bibliographic records into Zotero, with the publisher's contents page available to check against.
+
+## Check a chapter record
+{: #chapter-record}
+
+{% include layout/zotero-comparison.html %}
+
+The record above reproduces the fields from the saved BibTeX. The contents page names Noiret and Cauvin as chapter authors, and Oxford lists the chapter on pages 25–43. In the imported record, the two chapter authors stay in the author field, and Hamilton and Gardner go in the editor field. [Publisher’s chapter record](https://academic.oup.com/edited-volume/34632/chapter-abstract/295050024).
+
+To practice checking a small import, try the [table-of-contents tutorial]({{ '/tutorials/toc-to-zotero/' | relative_url }}).

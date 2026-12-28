@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="{{ page.lang | default: site.lang | default: "en" }}">
+
+    {% assign artwork = page %}
+    {% if page.layout == 'workshop' %}
+      {% assign tutorial_url = page.materials | first %}
+      {% assign primary_tutorial = site.pages | where: 'url', tutorial_url | first %}
+      {% unless artwork.header-image %}{% assign artwork = primary_tutorial | default: page %}{% endunless %}
+    {% endif %}
+    {% include html/html-head.html %}
+
+  <body class="workshop-shell">
+
+    {% include nav/skip-link.html %}
+
+    <div class="page-wrap">
+
+      {% include nav/nav-top.html %}
+      {% if artwork.header-image or page.layout == 'workshop' %}
+        {% include layout/page-header-workshop.html artwork=artwork tutorial=primary_tutorial %}
+      {% endif %}
+
+    <main id="main"{% if page.url == "/workshops/" or page.url == "/tutorials/" %} class="directory"{% endif %}>
+    <div class="container">
+      {% assign page_day = page.available | date: "%Y-%m-%d" %}
+      {% assign site_today = site.time | date: "%Y-%m-%d" %}
+      {% comment %} preview_future_sessions (set in the git-ignored _config.local.yml) shows future sessions in full on a local build. GitHub Pages builds in production, where it is ignored. {% endcomment %}
+      {% assign preview_future = false %}
+      {% if site.preview_future_sessions and jekyll.environment != "production" %}{% assign preview_future = true %}{% endif %}
+      {% if page.layout == 'tutorial' and page.available and page_day > site_today and preview_future == false %}
+        {% include session-coming-soon.html %}
+      {% else %}
+        {% if page.presenter and page.layout == 'tutorial' %}<p class="session-byline">By {{ page.presenter | join: " and " }}</p>{% endif %}
+        {% if page.layout == 'tutorial' %}{% include tutorials/related-workshops.html %}{% endif %}
+        {% include typography/responsive-tables.html content=content %}
+      {% endif %}
+    </div> <!-- /container -->
+    </main>
+
+    {% include layout/footer.html %}
+
+
+
+    </div> <!-- /page-wrap -->
+
+    {% include nav/search.html %}
+    {% include google_analytics.html %}
+
+    {% include html/html-js.html %}
+    {% include html/workshop-js.html %}
+
+  </body>
+</html>

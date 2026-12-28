@@ -2,11 +2,25 @@
 layout: null
 permalink: /assets/search-index.json
 ---
-[{% assign first = true %}{% for page in site.pages %}{% if page.title and page.layout == 'sketchbook' and page.url != '/tags/' %}{% unless first %},{% endunless %}{% assign first = false %}
+{% assign today = site.time | date: "%Y-%m-%d" %}
+{% assign newline = "%0A" | url_decode %}
+{% assign tag_end = "%" | append: "}" %}
+[{% assign first = true %}{% for page in site.pages %}
+{% unless page.title %}{% continue %}{% endunless %}
+{% if page.url == '/tags/' or page.url contains '/assets/' or page.published == false or page.listed == false or page.searchable == false or page.redirect_to %}{% continue %}{% endif %}
+{% assign day = page.available | date: "%Y-%m-%d" %}
+{% assign label = page.title %}
+{% if page.layout == 'workshop' %}{% assign label = label | append: ' Workshop' %}
+{% elsif page.layout == 'reveal-workshop' %}{% assign label = label | append: ' Slides' %}
+{% elsif page.layout == 'tutorial' %}{% assign label = label | append: ' Tutorial' %}{% endif %}
+{% comment %}Pages rendered after this index can still contain Liquid include tags.{% endcomment %}
+{% assign pieces = page.content | split: "{%" %}
+{% capture searchable_text %}{% for piece in pieces %}{% if forloop.first %}{{ piece }}{% else %} {{ piece | split: tag_end | last }}{% endif %}{% endfor %}{% endcapture %}
+{% unless first %},{% endunless %}{% assign first = false %}
 {
   "url": "{{ site.baseurl }}{{ page.url | remove: 'index.html' }}",
-  "title": {{ page.title | jsonify }},
+  "title": {{ label | jsonify }},
   "summary": {{ page.summary | default: page.description | default: "" | jsonify }},
   "tags": {{ page.tags | default: "" | join: " " | jsonify }},
-  "content": {{ page.content | strip_html | strip_newlines | truncate: 5000 | jsonify }}
-}{% endif %}{% endfor %}]
+  "content": {% if page.layout == 'tutorial' and page.available and day > today %}""{% else %}{{ searchable_text | strip_html | replace: newline, ' ' | normalize_whitespace | truncate: 5000 | jsonify }}{% endif %}
+}{% endfor %}]

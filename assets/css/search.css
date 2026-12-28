@@ -4,11 +4,13 @@
   display: none;
   position: fixed;
   inset: 0;
-  background: rgba(17, 17, 17, 0.92);
+  background: var(--ink);
   z-index: 2000;
   align-items: flex-start;
   justify-content: center;
-  padding-top: 10vh;
+  padding-top: max(3.75rem, 10vh);
+  overflow-y: auto;
+  overscroll-behavior: contain;
 }
 
 .search-overlay.active {
@@ -29,18 +31,18 @@
   width: 100%;
   background: transparent;
   border: none;
-  border-bottom: 2px solid var(--sunset);
+  border-bottom: 2px solid var(--rule);
   color: var(--white);
-  font-family: 'IM Fell English', Georgia, serif;
+  font-family: var(--font-serif);
   font-size: clamp(1.5rem, 4vw, 2.2rem);
   font-style: italic;
   padding: 0.5rem 0;
   outline: none;
-  caret-color: var(--sunset);
+  caret-color: var(--rule);
 }
 
 .search-input::placeholder {
-  color: rgba(255, 255, 255, 0.25);
+  color: #bdbab7;
 }
 
 .search-close {
@@ -49,7 +51,9 @@
   right: 1.5rem;
   background: none;
   border: none;
-  color: rgba(255, 255, 255, 0.4);
+  color: #ddd9d5;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
   font-size: var(--text-2xl);
   line-height: 1;
   cursor: pointer;
@@ -61,11 +65,11 @@
 }
 
 .search-hint {
-  font-family: 'Fira Mono', monospace;
+  font-family: var(--font-mono);
   font-size: var(--text-label);
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  color: rgba(255, 255, 255, 0.25);
+  color: #bdbab7;
   margin-top: 1rem;
 }
 
@@ -93,27 +97,37 @@
   padding: 0.85rem 0;
 }
 
-.search-result-link {
+.search-result-link,
+.search-result-link:visited {
   font-family: var(--font-heading);
-  font-size: var(--text-md);
+  font-size: var(--text-base);
   font-weight: 600;
   color: var(--white);
   text-decoration: none;
 }
 
-.search-result-link:hover {
-  color: var(--sunset);
+.search-result-link:hover,
+.search-result-link:focus-visible {
+  color: #ffb8bf;
+  text-decoration: underline;
 }
 
 .search-result-summary {
   font-size: var(--text-sm);
-  color: rgba(255, 255, 255, 0.45);
+  color: #d5d1cd;
   margin: 0.2rem 0 0;
   line-height: 1.5;
 }
 
 .search-no-results {
-  color: rgba(255, 255, 255, 0.45);
+  color: #d5d1cd;
   font-style: italic;
   margin-top: 1rem;
+}
+
+.search-overlay :focus-visible {
+  outline-color: #82dbe0;
+}
+.search-overlay .search-input:focus {
+  border-color: #ffb8bf;
 }

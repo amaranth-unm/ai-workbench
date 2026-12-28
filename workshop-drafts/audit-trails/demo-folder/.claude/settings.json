@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "defaultMode": "acceptEdits",
+    "allow": [
+      "WebSearch",
+      "WebFetch",
+      "Read(./**)",
+      "Edit(./**)",
+      "Bash(curl *)",
+      "Bash(rm readings/*)"
+    ]
+  }
+}

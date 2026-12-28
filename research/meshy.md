@@ -6,12 +6,8 @@ summary: "We used historical drawings of IUDs to try making 3D-printable replica
 thumbnail: "images/meshy-screenshot.jpg"
 thumbnail-position: "10% 50%"
 date: 2026-04-09
-status: tested
-type: data work
-effort: "30–60 min"
 tools:
   - Meshy.ai
-level: any
 author: "Fred Gibbs, History"
 tags:
   - 3D printing
@@ -35,29 +31,26 @@ History doctoral candidate Edrea Mendoza studies public health and sex education
 
 ## From drawing to model
 
-Meshy takes an uploaded image, generates a 3D mesh, and exports a file for printing. That let us try the drawings without first building the models by hand.
+Meshy takes an uploaded image, generates a 3D mesh, and exports a file for printing. That let us try the drawings without first building the models by hand. Our estimate for this trial was 30–60 minutes.
 
 {% include images/figure.html
   width="100%"
   image-path="images/meshy-screenshot.jpg"
-  alt-text="Screenshot of IUD drawing uploaded in Meshy"
-  caption="A 2D IUD drawing uploaded to Meshy.ai."
+  alt-text="An IUD line drawing on the left and Meshy’s model of it on the right. Both have a circular opening at the top and a row of projections around the edge."
+  caption="The IUD drawing on the left and the 3D model Meshy made from it on the right."
 %}
 
 ## What the tool changed
 
 Earlier Meshy experiments at [Amaranth](https://amaranth.unm.edu/) with high-resolution photographs of museum objects had produced distorted results, even with multiple views. The line drawings gave us models that appeared closer to the sources.
 
-{% capture text %}
-One result showed why that comparison matters. When we uploaded a drawing of a Middleton Cross, Meshy smoothed and regularized asymmetries in the original. It treated features we wanted to preserve as imperfections to correct. A model can look convincing while losing exactly the details a researcher cares about.
-{% endcapture %}
+One result showed why that comparison matters. In the Middleton Cross drawing, the round element behind the arms is much clearer on the left than on the right. In the model, it extends behind both arms. Meshy regularized a feature we wanted to preserve. A model can look convincing while changing the details a researcher cares about.
 
-{% include images/figure-wrap.html
-  image-position="right"
-  image-width="60%"
-  caption="Screenshot of what Meshy.ai produced for a Middleton Cross."
+{% include images/figure.html
+  width="100%"
+  caption="The Middleton Cross drawing on the left and Meshy’s more symmetrical model on the right."
+  alt-text="In the drawing, part of a circle is visible behind the left cross arm. The generated model shows parts of the circle behind both arms."
   image-path="images/meshy-middleton.jpg"
-  text=text
 %}
 
 ## What the replicas are for

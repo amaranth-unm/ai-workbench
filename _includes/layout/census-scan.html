@@ -1,0 +1,20 @@
+{% comment %}
+  Annotated page 158 crop, used in the full census example.
+  Usage: {% include layout/census-scan.html %}
+  caption: optional source credit, rendered with the scan as a figure.
+  anchor: optional bookmark for the captioned figure.
+{% endcomment %}
+{% assign scan_url = '/assets/mapping-with-ai/data/census-1910-nm-cities-table.png' | relative_url %}
+{% if include.caption %}<figure{% if include.anchor %} id="{{ include.anchor | escape }}"{% endif %}>{% endif %}
+<div class="census-annotated-scan">
+  <a class="census-scan" href="{{ scan_url }}">
+    <img src="{{ scan_url }}" width="622" height="570" loading="lazy" alt="Open the original census table for Albuquerque, Raton, Roswell and Santa Fe at full size">
+    <span class="census-scan-bracket" aria-hidden="true"></span>
+  </a>
+  <p class="census-margin-note">
+    <strong>Santa Fe</strong>
+    <span>1910 minus 1900</span>
+    <span class="census-equation">5,072 − 5,603<br>= −531 people</span>
+  </p>
+</div>
+{% if include.caption %}<figcaption>{{ include.caption | markdownify }}</figcaption></figure>{% endif %}

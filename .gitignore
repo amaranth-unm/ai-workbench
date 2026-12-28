@@ -3,4 +3,8 @@ _site
 .claude
 _config.local.yml
 _config.analytics.yml
-CLAUDE.md
+/CLAUDE.md
+!workshop-drafts/audit-trails/demo-folder/.claude
+workshop-drafts/**/_local/
+*-backup-20*/
+png_to_jpg_conversions.txt

@@ -1,0 +1,39 @@
+{% comment %}
+  Session Row — compact linked boxes for the workshop directory
+
+  Usage:
+    {% include cards/session-row.html rows=past_sessions limit=20 pairs=true %}
+
+  Parameters:
+    - rows:  collection of session pages, in the order to show them (required)
+    - limit: how many to show (default: 3)
+    - pairs: true for two boxes per row above the phone breakpoint
+    - heading: heading element for each card (defaults to h3)
+
+  Row fields used: kicker, title, presenter, summary, url. Lighter than card-grid.html —
+  no thumbnail or tags.
+{% endcomment %}
+
+{% assign heading = include.heading | default: 'h3' %}
+{% assign limit = include.limit | default: 3 %}
+{% assign rows = include.rows | where_exp: "row", "row.published != false" | slice: 0, limit %}
+
+{::nomarkdown}
+{% if include.rows and rows.size > 0 %}
+  <div class="session-row{% if include.pairs %} session-row-pairs{% endif %}">
+    {% for row in rows %}
+      {% capture link_resolved %}{% include helpers/link-path.html link=row.url %}{% endcapture %}
+      <a class="session-box" href="{{ link_resolved | strip }}">
+        {% if row.layout == "workshop" %}<p class="session-box-kicker">{{ row.date | date: "%b %-d, %Y" }}{% if row.time %} · {{ row.time }}{% endif %}</p>{% elsif row.kicker %}<p class="session-box-kicker">{{ row.kicker }}</p>{% endif %}
+        <{{ heading }} class="session-box-title">{{ row.title | default: 'Untitled' }}</{{ heading }}>
+        {% if row.presenter and row.layout == "workshop" %}<p class="session-box-presenter">Led by {{ row.presenter | join: " and " }}</p>{% endif %}
+        {% if row.summary %}<p class="session-box-summary">{{ row.summary }}</p>{% endif %}
+      </a>
+    {% endfor %}
+  </div>
+{% else %}
+  <div class="xanthan-warning">
+    session-row include needs a rows collection.
+  </div>
+{% endif %}
+{:/nomarkdown}

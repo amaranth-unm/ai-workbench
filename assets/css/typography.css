@@ -14,26 +14,6 @@ p:last-child {
   margin-bottom: 0;
 }
 
-/*
-  Lead paragraph — the opening paragraph of a page, set slightly larger than
-  body copy. Two ways in:
-
-    1. Explicitly, with a kramdown IAL on the line right after the paragraph:
-         Some opening sentence.
-         {: .lede}
-
-    2. Automatically on sketch pages: the paragraph directly after the
-       sketch-info box is the sketch's opening line, so it gets the treatment
-       without contributors needing to remember the IAL.
-*/
-.lede,
-.sketch-info + p {
-  font-size: var(--text-lg);
-  line-height: 1.55;
-  color: var(--near-black);
-  margin-bottom: 1.4rem;
-}
-
 ul, ol {
   margin-bottom: 1.25rem;
   padding-left: 1.5rem;
@@ -51,7 +31,7 @@ li {
 :where(a, a:visited) {
   color: var(--terra);
   text-underline-offset: 2px;
-  text-decoration-color: rgba(192, 81, 49, 0.35);
+  text-decoration-color: color-mix(in srgb, var(--red) 50%, transparent);
   border-bottom: none;
 }
 
@@ -69,45 +49,29 @@ hr {
 
 
 /* ─── Headings ────────────────────────────────────────────────────────────── */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  color: var(--ink);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -.035em;
+  text-wrap: balance;
+}
 h1 {
-  font-family: 'IM Fell English', Georgia, serif;
-  font-weight: 400;
-  color: var(--black);
-  letter-spacing: 0;
-  line-height: 1.2;
-  margin-top: 2rem;
-  margin-bottom: 0.5rem;
+  font-size: clamp(2.25rem, 4.7vw, 3.8rem);
+  letter-spacing: -.05em;
+  margin-bottom: var(--spacing-md);
 }
-
 h2 {
-  font-family: 'Caveat', cursive;
-  font-weight: 600;
-  color: var(--black);
-  letter-spacing: 0.01em;
-  line-height: 0.98;
-  font-size: clamp(1.9rem, 3.4vw, 2.35rem);
-  margin-top: 2rem;
-  margin-bottom: 0.55rem;
+  margin: var(--spacing-xl) 0 var(--spacing-sm);
+  font-size: clamp(1.65rem, 2.6vw, 2.15rem);
 }
-
-h3, h4 {
-  font-family: 'Plus Jakarta Sans', sans-serif;
-  font-weight: 600;
-  color: var(--dark-gray);
-  letter-spacing: -0.01em;
-  margin-top: 1.5rem;
-  margin-bottom: 0.4rem;
-}
-
-h5, h6 {
-  font-family: 'Plus Jakarta Sans', sans-serif;
-  font-weight: 500;
-  color: var(--mid-gray);
-  margin-top: 1.25rem;
-  margin-bottom: 0.3rem;
-}
-
-strong {
-  color: var(--black);
-  font-weight: 600;
+h3 { margin: var(--spacing-lg) 0 var(--spacing-xs); font-size: var(--text-xl); }
+h4, h5, h6 { margin: var(--spacing-md) 0 var(--spacing-xs); font-size: var(--text-base); }
+.lede, .sketch-info + p {
+  font-family: var(--font-serif);
+  font-size: clamp(1.35rem, 2.3vw, 1.65rem);
+  line-height: 1.42;
+  letter-spacing: -.018em;
+  text-wrap: pretty;
 }

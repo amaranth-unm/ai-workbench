@@ -1,0 +1,11 @@
+{% comment %}
+  Preserve deep links moved to a tutorial's reference page.
+  Usage: {% include tutorials/earlier-bookmarks.html %} (no parameters)
+  _data/tutorial_bookmarks.yml maps the current URL to an archive and fragment IDs.
+{% endcomment %}
+{% assign previous = site.data.tutorial_bookmarks[page.url] %}
+{% if previous %}
+  <script defer src="{{ '/assets/js/tutorial-bookmarks.js' | relative_url }}"
+    data-reference="{{ previous.reference | relative_url }}"
+    data-fragments="{{ previous.fragments | jsonify | escape }}"></script>
+{% endif %}

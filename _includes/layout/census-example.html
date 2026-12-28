@@ -1,0 +1,36 @@
+{% comment %}
+  Homepage example pairing the census scan with the population chart drawn from the checked CSV.
+  Usage: {% include layout/census-example.html %} (no parameters)
+  The annotated scan, year-by-year counts and source credit are in the full example.
+  The pair is two figures, each headed by a .home-artifact-step ("Before", "After"), with a
+  .home-artifact-arrow between them. The homepage has no sentence explaining the pairs, so
+  the heading and the arrow have to. The title is the page's h2 for this example.
+{% endcomment %}
+{% assign census_dir = '/assets/mapping-with-ai/data/' | relative_url %}
+<section id="census" class="home-example" aria-labelledby="census-question">
+  <div class="home-example-description">
+    <h2 id="census-question">See a population trend in a census scan</h2>
+    <p>The census counted 531 fewer people in Santa Fe in 1910 than in 1900. The chart makes it easier to see what’s odd about that. Over the same decade, all three of the other New Mexico cities in the table grew.</p>
+  </div>
+  <div class="home-example-preview home-artifact-pair">
+    <figure>
+      <span class="home-artifact-step">Before</span>
+      <a class="home-artifact-image" href="{{ census_dir }}census-1910-nm-cities-table.png">
+        <img src="{{ census_dir }}census-1910-nm-cities-table.png" width="622" height="570" loading="lazy" alt="A printed table from the 1910 census gives the population of Albuquerque, Raton, Roswell and Santa Fe at each census, with the change from the one before.">
+      </a>
+      <figcaption>Census table · Vol. 3, p. 158</figcaption>
+    </figure>
+    <span class="home-artifact-arrow" aria-hidden="true"></span>
+    <figure>
+      <span class="home-artifact-step home-artifact-step--after">After</span>
+      <a class="home-artifact-image census-dashboard" href="{{ '/research/census-dashboard.html' | relative_url }}" data-source="{{ census_dir }}nm-cities-1860-1910.csv">
+        <canvas class="census-trend-plot" role="img" aria-label="Recorded populations of four New Mexico cities, 1860 to 1910. Santa Fe peaked in 1880 and declined through 1910. Albuquerque, Raton and Roswell grew from 1900 to 1910." hidden></canvas>
+      </a>
+      <figcaption>Population by census year</figcaption>
+    </figure>
+  </div>
+  <div class="home-example-followup">
+    <p><a href="{{ '/research/census-dashboard.html' | relative_url }}">See how we went from scan to dashboard</a>, or open the <a href="{{ census_dir }}nm-cities-1860-1910.csv">checked data (CSV)</a>.</p>
+  </div>
+</section>
+<script defer src="{{ '/assets/js/census.js' | relative_url }}"></script>

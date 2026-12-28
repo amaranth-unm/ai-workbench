@@ -1,0 +1,15 @@
+---
+layout: base
+---
+{% comment %}The recorded exercise preserves local filenames in its raw Markdown.
+  In the HTML view, point readers to the cited articles when the PDFs are omitted.{% endcomment %}
+{% assign body = content %}
+{% if page.path contains 'assets/audit-trails/data/recorded-sprint/' %}
+  {% for source in site.data.recorded_readings %}
+    {% capture label %}readings/{{ source[0] }}{% endcapture %}
+    {% capture link %}<a href="{% if page.path contains '/notes/' %}../{% endif %}{{ label }}">{{ label }}</a>{% endcapture %}
+    {% capture citation %}<code>{{ label }}</code> (PDF omitted, <a href="{{ source[1] }}">view article</a>){% endcapture %}
+    {% assign body = body | replace: link, citation %}
+  {% endfor %}
+{% endif %}
+{{ body }}

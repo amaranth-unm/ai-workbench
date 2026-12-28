@@ -4,17 +4,14 @@ title: Initiate Research with an Annotated Bibliography
 summary: "A bibliography request about McCarthyism produced sources and an objection to the way the question was framed."
 thumbnail: "images/card-catalog.jpg"
 date: 2026-09-01
-status: tested
-type: LLM orientation
-effort: "less than 10 minutes"
 tools:
   - Claude Fable 5.1
-level: any
 author: "Jonathan Seyfried"
 tags:
+  - citations
+  - bibliographies
   - prompting
   - model tiers
-  - citations
 results:
   - "an initial bibliography and a longer research report"
   - "a challenge to the assumption that pre-McCarthy norms were restored"
@@ -42,17 +39,13 @@ In *Using Generative AI in Historical Practice*, Yaniv Fox uses two terms for th
 
 ## The response
 
-Claude questioned my assumption that the rollback of McCarthyism amounted to a restoration of earlier norms. My own knowledge of the period made me reluctant to accept that objection as the last word. I still wanted to investigate the retreat of McCarthyism, while judging Claude's framing against what I knew of the scholarship.
+Claude questioned my assumption that the rollback of McCarthyism amounted to a restoration of earlier norms.
 
-{% include images/figure-wrap.html
-  class="center"
-  width="90%"
-  caption="Response from Claude Fable 5.1."
-  image-path="images/mccarthy-claude-framing.png"
-  text = text
-%}
+{% include typography/callout.html type="note" title="Excerpt from Claude’s reply" text="Historians also disagree about whether norms were &quot;restored&quot; at all: Ellen Schrecker and Landon Storrs argue that the anticommunist consensus survived McCarthy's fall and permanently narrowed American political discourse […]" %}
 
-Claude's [initial answer](pdfs/mccarthyism-chat-claude-fable5.1-2026.pdf) summarized key people's roles and supplied a three-part bibliography, including ISBNs for six books and DOIs for three articles. Using its **Research** button produced a [longer report](pdfs/rolling-back-mccarthyism-claude-fable5.1-2026.pdf) with more than forty sources and their identifiers.
+My own knowledge of the period made me reluctant to accept that objection as the last word. I still wanted to investigate the retreat of McCarthyism, while judging Claude's framing against what I knew of the scholarship.
+
+Claude's [initial answer](pdfs/mccarthyism-chat-claude-fable5.1-2026.pdf) summarized key people's roles and supplied a three-part bibliography, including ISBNs for six books and DOIs for three articles. Using its **Research** button produced a [longer report](pdfs/rolling-back-mccarthyism-claude-fable5.1-2026.pdf) with more than forty sources and their identifiers. The recorded time for this trial was under ten minutes.
 
 {% include images/figure-wrap.html
   class="center"
@@ -68,4 +61,6 @@ The bibliography gave me a starting point, and the response to my framing gave m
 
 Checking the citations was part of that work. Asking for ISBNs and DOIs made the entries easier to follow up; the identifiers alone could not tell me whether the annotations represented the scholarship well. This result doesn't establish that higher-tier models reliably produce accurate bibliographies on other topics. It does suggest a way to begin exploring a topic while keeping the source checking in the researcher's hands.
 
-A separate jig compares [two models answering a question about Huizinga](model-tiers.html).
+See the [archived Huizinga comparison](model-tiers.html) for a dated example of two different responses to one request for a quotation.
+
+To build a short literature review and check each note against its source, try the [literature review tutorial]({{ '/tutorials/understanding-agentic-ai/' | relative_url }}).

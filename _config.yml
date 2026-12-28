@@ -1,9 +1,21 @@
 title: AI Workbench
-description: "Experiments with AI in humanities research at UNM: sources, tools, methods, and writing."
+description: "Explore hands-on AI workshops, self-paced tutorials and humanities research examples at the University of New Mexico."
 baseurl: /ai-workbench
 url: https://amaranth.unm.edu
 search: true
+plugins:
+  - jekyll-sitemap
 repository: amaranth-unm/ai-workbench
+timezone: America/Denver
 exclude:
   - AGENTS.md
   - STYLE-GUIDE.md
+  - SESSION-STYLE.md
+  - MAINTAINING.md
+  - README.md
+  - Dockerfile
+  - docker-compose.yaml
+  - Gemfile
+  - Gemfile.lock
+  - scripts
+  - workshop-drafts
